@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { GameContext } from '../context/GameContext';
-import './FormularioJuego.css';
+import './Formulario.css';
 
 const FormularioJuego = ({ game, onClose }) => {
   const { addGame, updateGame } = useContext(GameContext);
@@ -90,10 +90,10 @@ const FormularioJuego = ({ game, onClose }) => {
   const plataformas = ['PC', 'PlayStation 5', 'PlayStation 4', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'Nintendo 3DS', 'Mobile', 'Otro'];
 
   return (
-    <div className="formulario-juego">
+    <div className="formulario">
       <div className="form-header">
-        <h2>{game ? '✏️ Editar Juego' : '➕ Agregar Nuevo Juego'}</h2>
-        <button className="btn-close" onClick={onClose}>✕</button>
+        <h2>{game ? 'Editar Juego' : 'Agregar Nuevo Juego'}</h2>
+        <button className="btn-close" aria-label="Cerrar" onClick={onClose}>✕</button>
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -217,11 +217,11 @@ const FormularioJuego = ({ game, onClose }) => {
         {errors.submit && <div className="error-message submit-error">{errors.submit}</div>}
 
         <div className="form-actions">
-          <button type="button" className="btn-cancel" onClick={onClose}>
+          <button type="button" className="btn-ghost" onClick={onClose}>
             Cancelar
           </button>
-          <button type="submit" className="btn-submit">
-            {game ? '💾 Guardar Cambios' : '➕ Agregar Juego'}
+          <button type="submit" className="btn-primary">
+            {game ? 'Guardar Cambios' : 'Agregar Juego'}
           </button>
         </div>
       </form>

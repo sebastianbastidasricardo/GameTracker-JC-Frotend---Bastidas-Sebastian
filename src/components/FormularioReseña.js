@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { GameContext } from '../context/GameContext';
-import './FormularioReseña.css';
+import './Formulario.css';
 
 const FormularioReseña = ({ review, selectedGame, onClose, games }) => {
   const { addReview, updateReview } = useContext(GameContext);
@@ -89,10 +89,10 @@ const FormularioReseña = ({ review, selectedGame, onClose, games }) => {
   const dificultades = ['Fácil', 'Normal', 'Difícil'];
 
   return (
-    <div className="formulario-reseña">
+    <div className="formulario">
       <div className="form-header">
-        <h2>{review ? '✏️ Editar Reseña' : '⭐ Nueva Reseña'}</h2>
-        <button className="btn-close" onClick={onClose}>✕</button>
+        <h2>{review ? 'Editar Reseña' : 'Nueva Reseña'}</h2>
+        <button className="btn-close" aria-label="Cerrar" onClick={onClose}>✕</button>
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -129,7 +129,7 @@ const FormularioReseña = ({ review, selectedGame, onClose, games }) => {
                 onMouseLeave={() => setHoveredStar(0)}
                 aria-label={`Calificar ${star} estrella${star > 1 ? 's' : ''}`}
               >
-                ⭐
+                ★
               </button>
             ))}
             <span className="puntuacion-display">{formData.puntuacion}/5</span>
@@ -197,11 +197,11 @@ const FormularioReseña = ({ review, selectedGame, onClose, games }) => {
         {errors.submit && <div className="error-message submit-error">{errors.submit}</div>}
 
         <div className="form-actions">
-          <button type="button" className="btn-cancel" onClick={onClose}>
+          <button type="button" className="btn-ghost" onClick={onClose}>
             Cancelar
           </button>
-          <button type="submit" className="btn-submit">
-            {review ? '💾 Guardar Cambios' : '⭐ Publicar Reseña'}
+          <button type="submit" className="btn-primary">
+            {review ? 'Guardar Cambios' : 'Publicar Reseña'}
           </button>
         </div>
       </form>
