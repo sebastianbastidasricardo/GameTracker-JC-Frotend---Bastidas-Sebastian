@@ -2,6 +2,25 @@ import React, { useContext } from 'react';
 import { GameContext } from '../context/GameContext';
 import './EstadisticasPersonales.css';
 
+const Barras = ({ titulo, datos, total }) => (
+  <section className="barras">
+    <h2>{titulo}</h2>
+    {total > 0 ? (
+      datos.map(([nombre, cantidad]) => (
+        <div key={nombre} className="barra">
+          <span>{nombre}</span>
+          <strong>{cantidad}</strong>
+          <div className="barra-pista">
+            <div style={{ width: `${(cantidad / total) * 100}%` }} />
+          </div>
+        </div>
+      ))
+    ) : (
+      <p className="sin-datos">No hay datos disponibles</p>
+    )}
+  </section>
+);
+
 const EstadisticasPersonales = () => {
   const { games, reviews } = useContext(GameContext);
 
@@ -48,188 +67,56 @@ const EstadisticasPersonales = () => {
 
   // Juegos recomendados
   const juegosRecomendados = reviews.filter(r => r.recomendaria).length;
-  const porcentajeRecomendados = reviews.length > 0
-    ? Math.round((juegosRecomendados / reviews.length) * 100)
-    : 0;
+
+  const dificultades = Object.entries(dificultadesCount);
+  const recomendaciones = [
+    ['Recomendados', juegosRecomendados],
+    ['No recomendados', reviews.length - juegosRecomendados]
+  ];
 
   return (
     <div className="estadisticas-container">
-      <h1>📊 Mis Estadísticas Personales</h1>
-
-      <div className="stats-grid">
-        {/* Tarjetas principales */}
-        <div className="stat-card primary">
-          <div className="stat-icon">🎮</div>
-          <div className="stat-content">
-            <h3>Total de Juegos</h3>
-            <p className="stat-value">{totalJuegos}</p>
-          </div>
-        </div>
-
-        <div className="stat-card success">
-          <div className="stat-icon">✅</div>
-          <div className="stat-content">
-            <h3>Completados</h3>
-            <p className="stat-value">{juegosCompletados}</p>
-            <p className="stat-percentage">{porcentajeCompletados}%</p>
-          </div>
-        </div>
-
-        <div className="stat-card warning">
-          <div className="stat-icon">⏳</div>
-          <div className="stat-content">
-            <h3>Por Completar</h3>
-            <p className="stat-value">{juegosPorCompletar}</p>
-          </div>
-        </div>
-
-        <div className="stat-card info">
-          <div className="stat-icon">⏱️</div>
-          <div className="stat-content">
-            <h3>Horas Totales</h3>
-            <p className="stat-value">{horasTotales}h</p>
-            <p className="stat-subtext">
-              {horasTotales > 0 ? `≈ ${Math.round(horasTotales / 24)} días` : ''}
-            </p>
-          </div>
-        </div>
-
-        <div className="stat-card accent">
-          <div className="stat-icon">⭐</div>
-          <div className="stat-content">
-            <h3>Puntuación Promedio</h3>
-            <p className="stat-value">{puntuacionPromedio}/5</p>
-          </div>
-        </div>
-
-        <div className="stat-card secondary">
-          <div className="stat-icon">📝</div>
-          <div className="stat-content">
-            <h3>Reseñas Escritas</h3>
-            <p className="stat-value">{reviews.length}</p>
-          </div>
-        </div>
+      <div className="page-head">
+        <h1>Mis estadísticas</h1>
       </div>
 
-      {/* Gráficos y listas */}
-      <div className="charts-grid">
-        {/* Géneros más jugados */}
-        <div className="chart-card">
-          <h3>🎯 Géneros Más Jugados</h3>
-          {generosOrdenados.length > 0 ? (
-            <div className="chart-list">
-              {generosOrdenados.map(([genero, count], index) => (
-                <div key={genero} className="chart-item">
-                  <div className="chart-label">
-                    <span className="chart-rank">#{index + 1}</span>
-                    <span>{genero}</span>
-                  </div>
-                  <div className="chart-bar-container">
-                    <div
-                      className="chart-bar"
-                      style={{
-                        width: `${(count / totalJuegos) * 100}%`,
-                        backgroundColor: `hsl(${index * 60}, 70%, 50%)`
-                      }}
-                    />
-                    <span className="chart-value">{count}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-chart">No hay datos disponibles</p>
-          )}
-        </div>
-
-        {/* Plataformas más usadas */}
-        <div className="chart-card">
-          <h3>🖥️ Plataformas Más Usadas</h3>
-          {plataformasOrdenadas.length > 0 ? (
-            <div className="chart-list">
-              {plataformasOrdenadas.map(([plataforma, count], index) => (
-                <div key={plataforma} className="chart-item">
-                  <div className="chart-label">
-                    <span className="chart-rank">#{index + 1}</span>
-                    <span>{plataforma}</span>
-                  </div>
-                  <div className="chart-bar-container">
-                    <div
-                      className="chart-bar"
-                      style={{
-                        width: `${(count / totalJuegos) * 100}%`,
-                        backgroundColor: `hsl(${index * 60 + 180}, 70%, 50%)`
-                      }}
-                    />
-                    <span className="chart-value">{count}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-chart">No hay datos disponibles</p>
-          )}
-        </div>
-
-        {/* Reseñas por dificultad */}
-        <div className="chart-card">
-          <h3>🎮 Reseñas por Dificultad</h3>
-          {reviews.length > 0 ? (
-            <div className="difficulty-chart">
-              {Object.entries(dificultadesCount).map(([dificultad, count]) => (
-                <div key={dificultad} className="difficulty-item">
-                  <span className="difficulty-label">{dificultad}</span>
-                  <div className="difficulty-bar-container">
-                    <div
-                      className="difficulty-bar"
-                      style={{
-                        width: `${(count / reviews.length) * 100}%`,
-                        backgroundColor: dificultad === 'Fácil' ? '#48bb78' : 
-                                        dificultad === 'Normal' ? '#ed8936' : '#f56565'
-                      }}
-                    />
-                    <span className="difficulty-value">{count}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-chart">No hay reseñas disponibles</p>
-          )}
-        </div>
-
-        {/* Juegos recomendados */}
-        <div className="chart-card">
-          <h3>👍 Recomendaciones</h3>
-          <div className="recommendation-stats">
-            <div className="recommendation-item">
-              <span className="recommendation-label">Recomendados</span>
-              <div className="recommendation-bar-container">
-                <div
-                  className="recommendation-bar positive"
-                  style={{ width: `${porcentajeRecomendados}%` }}
-                />
-                <span className="recommendation-value">{juegosRecomendados} ({porcentajeRecomendados}%)</span>
-              </div>
-            </div>
-            <div className="recommendation-item">
-              <span className="recommendation-label">No Recomendados</span>
-              <div className="recommendation-bar-container">
-                <div
-                  className="recommendation-bar negative"
-                  style={{ width: `${100 - porcentajeRecomendados}%` }}
-                />
-                <span className="recommendation-value">
-                  {reviews.length - juegosRecomendados} ({100 - porcentajeRecomendados}%)
-                </span>
-              </div>
-            </div>
+      <section className="resumen">
+        <div className="progreso">
+          <p className="progreso-valor">{porcentajeCompletados}%</p>
+          <p>
+            de tu biblioteca completada: {juegosCompletados} de {totalJuegos} juegos,
+            {' '}{juegosPorCompletar} por completar
+          </p>
+          <div className="progreso-tramos" aria-hidden="true">
+            {games.map((game, i) => (
+              <span key={game._id} className={i < juegosCompletados ? 'lleno' : ''} />
+            ))}
           </div>
         </div>
+        <dl className="cifras">
+          <div>
+            <dt>Horas jugadas</dt>
+            <dd>{horasTotales.toLocaleString('es-ES')}</dd>
+          </div>
+          <div>
+            <dt>Puntuación promedio</dt>
+            <dd>{String(puntuacionPromedio).replace('.', ',')}<small>/5</small></dd>
+          </div>
+          <div>
+            <dt>Reseñas escritas</dt>
+            <dd>{reviews.length}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div className="charts-grid">
+        <Barras titulo="Géneros más jugados" datos={generosOrdenados} total={totalJuegos} />
+        <Barras titulo="Plataformas más usadas" datos={plataformasOrdenadas} total={totalJuegos} />
+        <Barras titulo="Reseñas por dificultad" datos={dificultades} total={reviews.length} />
+        <Barras titulo="Recomendaciones" datos={recomendaciones} total={reviews.length} />
       </div>
     </div>
   );
 };
 
 export default EstadisticasPersonales;
-
