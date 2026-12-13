@@ -33,22 +33,29 @@ const ListaReseñas = () => {
 
   return (
     <div className="reseñas-container">
-      <div className="reseñas-header">
-        <h1>⭐ Mis Reseñas</h1>
+      <div className="page-head">
+        <div>
+          <h1>Mis reseñas</h1>
+          <p>{reviews.length} escritas</p>
+        </div>
         <button className="btn-primary" onClick={handleNewReview}>
-          ➕ Nueva Reseña
+          Nueva reseña
         </button>
       </div>
 
       {reviews.length === 0 ? (
         <div className="empty-state">
-          <p>📝 No tienes reseñas aún</p>
+          <p>No tienes reseñas aún</p>
           <p>Crea tu primera reseña para comenzar</p>
         </div>
       ) : (
         <div className="reseñas-list">
           {reviews.map(review => (
             <div key={review._id} className="reseña-card">
+              {review.juegoId?.imagenPortada && (
+                <img className="reseña-portada" src={review.juegoId.imagenPortada} alt="" loading="lazy" />
+              )}
+              <div className="reseña-cuerpo">
               <div className="reseña-header-card">
                 <div className="reseña-juego-info">
                   <h3>{review.juegoId?.titulo || 'Juego eliminado'}</h3>
@@ -66,7 +73,7 @@ const ListaReseñas = () => {
                       key={i}
                       className={i < review.puntuacion ? 'estrella activa' : 'estrella'}
                     >
-                      ⭐
+                      ★
                     </span>
                   ))}
                   <span className="puntuacion-numero">{review.puntuacion}/5</span>
@@ -75,14 +82,14 @@ const ListaReseñas = () => {
 
               <div className="reseña-detalles">
                 <div className="detalle-item">
-                  <strong>⏱️ Horas Jugadas:</strong> {review.horasJugadas}h
+                  <strong>Horas jugadas:</strong> {review.horasJugadas}h
                 </div>
                 <div className="detalle-item">
-                  <strong>🎯 Dificultad:</strong> {review.dificultad}
+                  <strong>Dificultad:</strong> {review.dificultad}
                 </div>
                 <div className="detalle-item">
-                  <strong>👍 Recomendaría:</strong>{' '}
-                  {review.recomendaria ? '✅ Sí' : '❌ No'}
+                  <strong>Recomendaría:</strong>{' '}
+                  {review.recomendaria ? 'Sí' : 'No'}
                 </div>
               </div>
 
@@ -92,11 +99,12 @@ const ListaReseñas = () => {
 
               <div className="reseña-acciones">
                 <button
-                  className="btn-edit"
+                  className="btn-ghost"
                   onClick={() => handleEdit(review)}
                 >
-                  ✏️ Editar
+                  Editar
                 </button>
+              </div>
               </div>
             </div>
           ))}

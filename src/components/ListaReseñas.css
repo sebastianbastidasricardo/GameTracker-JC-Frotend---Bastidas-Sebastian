@@ -1,171 +1,85 @@
-.reseñas-container {
-  padding: 2rem 0;
-}
-
-.reseñas-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.reseñas-header h1 {
-  color: white;
-  font-size: 2.5rem;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
 .reseñas-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: grid;
+  gap: 16px;
 }
 
 .reseña-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s;
+  display: flex;
+  background: var(--surface);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 
-.dark-mode .reseña-card {
-  background: rgba(26, 32, 44, 0.95);
+.reseña-portada {
+  flex: none;
+  width: 170px;
+  object-fit: cover;
 }
 
-.reseña-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+.reseña-cuerpo {
+  flex: 1;
+  padding: clamp(18px, 3vw, 30px);
 }
 
 .reseña-header-card {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--border-color);
   flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-right: 12px;
 }
 
 .reseña-juego-info h3 {
-  color: var(--text-dark);
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.45rem;
 }
 
-.dark-mode .reseña-juego-info h3 {
-  color: var(--text-light);
-}
-
-.reseña-fecha {
-  color: var(--text-light);
-  font-size: 0.9rem;
+.reseña-fecha,
+.reseña-detalles {
+  color: var(--muted);
+  font-size: 0.93rem;
 }
 
 .reseña-puntuacion {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 3px;
 }
 
 .estrella {
-  font-size: 1.5rem;
-  opacity: 0.3;
-  transition: opacity 0.2s;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--line);
 }
 
 .estrella.activa {
-  opacity: 1;
+  color: var(--accent);
 }
 
 .puntuacion-numero {
-  font-weight: bold;
-  color: var(--primary-color);
-  font-size: 1.2rem;
+  margin-left: 8px;
+  font: 700 1.15rem var(--title);
+}
+
+.reseña-texto {
+  max-width: 68ch;
+  margin-block: 14px;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
 }
 
 .reseña-detalles {
   display: flex;
-  gap: 2rem;
-  margin-bottom: 1.5rem;
   flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 12px;
 }
 
-.detalle-item {
-  color: var(--text-light);
-  font-size: 0.95rem;
+.reseña-detalles strong {
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.detalle-item strong {
-  color: var(--text-dark);
-  font-weight: 600;
-}
-
-.dark-mode .detalle-item strong {
-  color: var(--text-light);
-}
-
-.reseña-texto {
-  background: var(--bg-light);
-  padding: 1.5rem;
-  border-radius: 8px;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
-}
-
-.dark-mode .reseña-texto {
-  background: var(--bg-white);
-}
-
-.reseña-texto p {
-  color: var(--text-dark);
-  margin: 0;
-}
-
-.dark-mode .reseña-texto p {
-  color: var(--text-light);
-}
-
-.reseña-acciones {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 4rem 2rem;
-  color: white;
-  font-size: 1.5rem;
-}
-
-.empty-state p:first-child {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
-.loading {
-  text-align: center;
-  padding: 4rem;
-  color: white;
-  font-size: 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .reseñas-header h1 {
-    font-size: 2rem;
-  }
-
-  .reseña-header-card {
-    flex-direction: column;
-  }
-
-  .reseña-detalles {
-    flex-direction: column;
-    gap: 0.5rem;
+@media (max-width: 560px) {
+  .reseña-portada {
+    width: 92px;
   }
 }
-
