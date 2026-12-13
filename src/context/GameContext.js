@@ -70,7 +70,7 @@ export const GameProvider = ({ children }) => {
     try {
       await axios.delete(`${API_URL}/juegos/${id}`);
       setGames(games.filter(game => game._id !== id));
-      setReviews(reviews.filter(review => review.juegoId._id !== id));
+      setReviews(reviews.filter(review => review.juegoId?._id !== id));
     } catch (err) {
       setError('Error al eliminar el juego');
       throw err;
