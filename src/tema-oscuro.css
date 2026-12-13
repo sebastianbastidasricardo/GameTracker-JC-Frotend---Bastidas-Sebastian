@@ -114,3 +114,8 @@ body.dark-mode {
     grid-template-columns: 1fr;
   }
 }
+
+/* Evita que los textos se salgan de las tarjetas de estadísticas */
+.stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
