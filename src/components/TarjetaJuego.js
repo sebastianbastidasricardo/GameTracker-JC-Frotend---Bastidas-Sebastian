@@ -5,48 +5,9 @@ import './TarjetaJuego.css';
 const TarjetaJuego = ({ game, onEdit }) => {
   const { updateGame, deleteGame } = useContext(GameContext);
   const [imageError, setImageError] = useState(false);
-  const [imageLoading, setImageLoading] = useState(true);
-  const [imageSrc, setImageSrc] = useState('');
 
-  // Validar y establecer la URL de la imagen
-  useEffect(() => {
-    if (game.imagenPortada && game.imagenPortada.trim() !== '') {
-      const url = game.imagenPortada.trim();
-      // Validar que sea una URL válida
-      try {
-        new URL(url);
-        setImageSrc(url);
-        setImageError(false);
-        setImageLoading(true);
-      } catch (e) {
-        // URL inválida
-        console.warn('URL de imagen inválida:', url);
-        setImageSrc('');
-        setImageError(true);
-        setImageLoading(false);
-      }
-    } else {
-      setImageSrc('');
-      setImageError(true);
-      setImageLoading(false);
-    }
-  }, [game.imagenPortada]);
-
-  const handleImageLoad = () => {
-    setImageLoading(false);
-    setImageError(false);
-    console.log('✅ Imagen cargada correctamente:', game.imagenPortada);
-  };
-
-  const handleImageError = (e) => {
-    console.warn('❌ Error al cargar imagen:', game.imagenPortada);
-    setImageError(true);
-    setImageLoading(false);
-    // Prevenir bucle infinito
-    if (e.target.src !== 'https://via.placeholder.com/300x400?text=No+Image') {
-      e.target.src = 'https://via.placeholder.com/300x400?text=No+Image';
-    }
-  };
+  // Reintentar la carga si cambia la portada
+  useEffect(() => setImageError(false), [game.imagenPortada]);
 
   const handleToggleCompletado = async () => {
     try {
@@ -66,67 +27,45 @@ const TarjetaJuego = ({ game, onEdit }) => {
     }
   };
 
-  // Determinar qué imagen mostrar
-  const displayImage = imageError || !imageSrc 
-    ? 'https://via.placeholder.com/300x400?text=No+Image' 
-    : imageSrc;
-
   return (
-    <div className={`tarjeta-juego ${game.completado ? 'completado' : ''}`}>
+    <article className="tarjeta-juego">
       <div className="tarjeta-imagen">
-        {imageLoading && imageSrc && (
-          <div className="image-loading">
-            <div className="spinner"></div>
-            <p>Cargando imagen...</p>
-          </div>
+        {game.imagenPortada && !imageError ? (
+          <img
+            src={game.imagenPortada}
+            alt={`Portada de ${game.titulo}`}
+            loading="lazy"
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <div className="sin-portada">{game.titulo}</div>
         )}
-        <img 
-          src={displayImage}
-          alt={game.titulo}
-          onLoad={handleImageLoad}
-          onError={handleImageError}
-          style={{ display: imageLoading && imageSrc ? 'none' : 'block' }}
-        />
-        {game.completado && (
-          <div className="badge-completado">✅ Completado</div>
-        )}
+        {game.completado && <span className="badge-completado">Completado</span>}
       </div>
-      
+
       <div className="tarjeta-contenido">
-        <h3 className="tarjeta-titulo">{game.titulo}</h3>
-        <div className="tarjeta-info">
-          <p><strong>Género:</strong> {game.genero}</p>
-          <p><strong>Plataforma:</strong> {game.plataforma}</p>
-          <p><strong>Año:</strong> {game.añoLanzamiento}</p>
-          <p><strong>Desarrollador:</strong> {game.desarrollador}</p>
-        </div>
-        
-        {game.descripcion && (
-          <p className="tarjeta-descripcion">{game.descripcion}</p>
-        )}
+        <h3>{game.titulo}</h3>
+        <p className="tarjeta-info">
+          {game.genero} · {game.plataforma} · {game.añoLanzamiento}
+        </p>
+        <p className="tarjeta-info">{game.desarrollador}</p>
+        {game.descripcion && <p className="tarjeta-descripcion">{game.descripcion}</p>}
 
         <div className="tarjeta-acciones">
           <button
             className={`btn-toggle ${game.completado ? 'completado' : ''}`}
             onClick={handleToggleCompletado}
+            aria-pressed={game.completado}
           >
-            {game.completado ? '✅ Completado' : '⏳ Por completar'}
+            {game.completado ? 'Completado' : 'Marcar completado'}
           </button>
-          <button
-            className="btn-edit"
-            onClick={() => onEdit(game)}
-          >
-            ✏️ Editar
-          </button>
-          <button
-            className="btn-delete"
-            onClick={handleDelete}
-          >
-            🗑️ Eliminar
+          <button onClick={() => onEdit(game)} aria-label={`Editar ${game.titulo}`}>Editar</button>
+          <button className="btn-delete" onClick={handleDelete} aria-label={`Eliminar ${game.titulo}`}>
+            Eliminar
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

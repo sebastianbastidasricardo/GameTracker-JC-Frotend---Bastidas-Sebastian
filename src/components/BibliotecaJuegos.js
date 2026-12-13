@@ -32,6 +32,9 @@ const BibliotecaJuegos = () => {
   const generos = [...new Set(games.map(g => g.genero))].sort();
   const plataformas = [...new Set(games.map(g => g.plataforma))].sort();
 
+  const completados = games.filter(g => g.completado).length;
+  const destacado = games.find(g => g.imagenPortada);
+
   const handleEdit = (game) => {
     setEditingGame(game);
     setShowForm(true);
@@ -48,29 +51,53 @@ const BibliotecaJuegos = () => {
 
   return (
     <div className="biblioteca-container">
-      <div className="biblioteca-header">
-        <h1>📚 Mi Biblioteca de Videojuegos</h1>
+      {destacado && (
+        <section className="destacado">
+          <img className="destacado-fondo" src={destacado.imagenPortada} alt="" aria-hidden="true" />
+          <div className="destacado-texto">
+            <p className="destacado-aviso">Último agregado</p>
+            <h2>{destacado.titulo}</h2>
+            {destacado.descripcion && <p>{destacado.descripcion}</p>}
+            <p className="destacado-datos">
+              {destacado.desarrollador} · {destacado.plataforma} · {destacado.añoLanzamiento}
+            </p>
+            <button className="btn-ghost" onClick={() => handleEdit(destacado)}>Ver ficha</button>
+          </div>
+          <img className="destacado-portada" src={destacado.imagenPortada} alt={`Portada de ${destacado.titulo}`} />
+        </section>
+      )}
+
+      <div className="page-head">
+        <div>
+          <h1>Mi biblioteca</h1>
+          <p>
+            {games.length} juegos, {completados} completados
+            {filteredGames.length !== games.length && `. Mostrando ${filteredGames.length}`}
+          </p>
+        </div>
         <button 
           className="btn-primary"
           onClick={() => setShowForm(true)}
         >
-          ➕ Agregar Juego
+          Agregar juego
         </button>
       </div>
 
-      {error && <div className="error-message">{error}</div>}
+      {error && <div className="alert" role="alert">{error}</div>}
 
       {/* Filtros */}
       <div className="filtros-container">
         <input
-          type="text"
-          placeholder="🔍 Buscar por título o desarrollador..."
+          type="search"
+          aria-label="Buscar juegos"
+          placeholder="Buscar por título o desarrollador..."
           className="search-input"
           value={filters.search}
           onChange={(e) => setFilters({...filters, search: e.target.value})}
         />
         
         <select
+          aria-label="Filtrar por género"
           className="filter-select"
           value={filters.genero}
           onChange={(e) => setFilters({...filters, genero: e.target.value})}
@@ -82,6 +109,7 @@ const BibliotecaJuegos = () => {
         </select>
 
         <select
+          aria-label="Filtrar por plataforma"
           className="filter-select"
           value={filters.plataforma}
           onChange={(e) => setFilters({...filters, plataforma: e.target.value})}
@@ -93,6 +121,7 @@ const BibliotecaJuegos = () => {
         </select>
 
         <select
+          aria-label="Filtrar por estado"
           className="filter-select"
           value={filters.completado}
           onChange={(e) => setFilters({...filters, completado: e.target.value})}
@@ -103,27 +132,11 @@ const BibliotecaJuegos = () => {
         </select>
       </div>
 
-      {/* Estadísticas rápidas */}
-      <div className="stats-bar">
-        <div className="stat-item">
-          <span className="stat-label">Total:</span>
-          <span className="stat-value">{games.length}</span>
-        </div>
-        <div className="stat-item">
-          <span className="stat-label">Completados:</span>
-          <span className="stat-value">{games.filter(g => g.completado).length}</span>
-        </div>
-        <div className="stat-item">
-          <span className="stat-label">Mostrando:</span>
-          <span className="stat-value">{filteredGames.length}</span>
-        </div>
-      </div>
-
       {/* Grid de juegos */}
       {filteredGames.length === 0 ? (
         <div className="empty-state">
-          <p>🎮 No se encontraron juegos</p>
-          <p>Agrega tu primer juego para comenzar</p>
+          <p>No se encontraron juegos</p>
+          <p>{games.length ? 'Prueba con otros filtros' : 'Agrega tu primer juego para comenzar'}</p>
         </div>
       ) : (
         <div className="juegos-grid">
