@@ -1,43 +1,78 @@
+:root {
+  --bg: #f1f2ee;
+  --surface: #ffffff;
+  --raised: #e4e7e1;
+  --line: #cdd3cb;
+  --ink: #111a1b;
+  --muted: #56625f;
+  --accent: #d9340f;
+  --on-accent: #ffffff;
+  --ok: #0b7a5c;
+  --danger: #b3203a;
+  --title: 'Chakra Petch', 'Segoe UI', sans-serif;
+  --text: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --cut: 14px;
+  color-scheme: light;
+}
+
+.dark-mode {
+  --bg: #0c1517;
+  --surface: #142124;
+  --raised: #1e2f33;
+  --line: #2b4045;
+  --ink: #eef4f1;
+  --muted: #9db0ae;
+  --accent: #ff5a36;
+  --on-accent: #190803;
+  --ok: #5fd6ae;
+  --danger: #ff8a98;
+  color-scheme: dark;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  min-width: 0;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--text);
   min-height: 100vh;
+  overflow-x: clip;
+  transition: background 0.25s, color 0.25s;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+h1,
+h2,
+h3 {
+  font-family: var(--title);
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-:root {
-  --primary-color: #667eea;
-  --secondary-color: #764ba2;
-  --accent-color: #f093fb;
-  --text-dark: #2d3748;
-  --text-light: #718096;
-  --bg-white: #ffffff;
-  --bg-light: #f7fafc;
-  --border-color: #e2e8f0;
-  --success-color: #48bb78;
-  --danger-color: #f56565;
-  --warning-color: #ed8936;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-.dark-mode {
-  --text-dark: #f7fafc;
-  --text-light: #a0aec0;
-  --bg-white: #1a202c;
-  --bg-light: #2d3748;
-  --border-color: #4a5568;
+button {
+  cursor: pointer;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
+}

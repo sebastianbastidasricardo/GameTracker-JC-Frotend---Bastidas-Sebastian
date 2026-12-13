@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
 import './App.css';
 import BibliotecaJuegos from './components/BibliotecaJuegos';
 import ListaReseñas from './components/ListaReseñas';
 import EstadisticasPersonales from './components/EstadisticasPersonales';
 import { GameProvider } from './context/GameContext';
-import './tema-oscuro.css';
 
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('tema') !== 'claro');
 
   useEffect(() => {
     if (darkMode) {
@@ -16,6 +15,7 @@ function App() {
     } else {
       document.body.classList.remove('dark-mode');
     }
+    localStorage.setItem('tema', darkMode ? 'oscuro' : 'claro');
   }, [darkMode]);
 
   return (
@@ -25,18 +25,18 @@ function App() {
           <nav className="navbar">
             <div className="nav-container">
               <Link to="/" className="nav-logo">
-                🎮 GameTracker
+                GameTracker
               </Link>
               <div className="nav-links">
-                <Link to="/" className="nav-link">Biblioteca</Link>
-                <Link to="/reseñas" className="nav-link">Reseñas</Link>
-                <Link to="/estadisticas" className="nav-link">Estadísticas</Link>
+                <NavLink to="/" end className="nav-link">Biblioteca</NavLink>
+                <NavLink to="/reseñas" className="nav-link">Reseñas</NavLink>
+                <NavLink to="/estadisticas" className="nav-link">Estadísticas</NavLink>
                 <button 
                   className="dark-mode-toggle"
                   onClick={() => setDarkMode(!darkMode)}
-                  aria-label="Toggle dark mode"
+                  aria-label={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
                 >
-                  {darkMode ? '☀️' : '🌙'}
+                  {darkMode ? 'Modo claro' : 'Modo oscuro'}
                 </button>
               </div>
             </div>
@@ -51,7 +51,7 @@ function App() {
           </main>
 
           <footer className="footer">
-            <p>© 2025 GameTracker - Tu Biblioteca Personal de Videojuegos</p>
+            <p>© 2025 GameTracker · Tu Biblioteca Personal de Videojuegos</p>
           </footer>
         </div>
       </Router>
