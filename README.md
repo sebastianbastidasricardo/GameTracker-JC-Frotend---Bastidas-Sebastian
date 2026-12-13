@@ -2,6 +2,24 @@
 
 Aplicación React para gestionar tu biblioteca personal de videojuegos.
 
+## 🌐 Demo
+
+👉 **[game-tracker-jc-frotend-bastidas-se.vercel.app](https://game-tracker-jc-frotend-bastidas-se.vercel.app)**
+
+## 📸 Capturas
+
+### Biblioteca (modo oscuro)
+
+![Biblioteca de videojuegos](docs/biblioteca.png)
+
+### Modo claro
+
+![Biblioteca en modo claro](docs/modo-claro.png)
+
+### Estadísticas
+
+![Estadísticas personales](docs/estadisticas.png)
+
 ## 🚀 Instalación
 
 ```bash
@@ -35,7 +53,7 @@ La aplicación se abrirá en `http://localhost:3000`
 - ✅ Sistema de reseñas con puntuación por estrellas
 - ✅ Filtros y búsqueda avanzada
 - ✅ Estadísticas personales
-- ✅ Modo oscuro
+- ✅ Modo claro y oscuro
 - ✅ Diseño responsive
 
 ## 🛠️ Tecnologías
