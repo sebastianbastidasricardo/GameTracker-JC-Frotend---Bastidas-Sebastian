@@ -5,9 +5,10 @@ import BibliotecaJuegos from './components/BibliotecaJuegos';
 import ListaReseñas from './components/ListaReseñas';
 import EstadisticasPersonales from './components/EstadisticasPersonales';
 import { GameProvider } from './context/GameContext';
+import './tema-oscuro.css';
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
     if (darkMode) {
